@@ -43,7 +43,7 @@ services:
      container_name: mysql
      build: ./mysql
      environment:
-       -MYSQL_ROOT_PASSWORD: "RoboShop@1"
+       MYSQL_ROOT_PASSWORD: "RoboShop@1"
      volumes:
        - mysql-data:/var/lib/mysql
    
