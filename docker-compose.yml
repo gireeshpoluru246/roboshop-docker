@@ -1,12 +1,12 @@
 services:
    mongodb:
-      image: gireesh137/mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
+      image: gireesh137/mongodb:2.0.0 # docker build -t mongodb:1.0.0 .
       build: ./mongodb # Dockerfile exists in this root folder ./mongodb
       container_name: mongodb # --name mongodb
       volumes:
         - mongodb-data:/data/db # docker -v mongodb:/data/db
    catalogue:
-      image: gireesh137/catalouge:1.0.0
+      image: gireesh137/catalouge:2.0.0
       build: ./catalogue
       container_name: catalogue
       environment:
@@ -19,7 +19,7 @@ services:
       volumes:
         - redis-data:/data
    cart:
-     image: gireesh137/cart:1.0.0
+     image: gireesh137/cart:2.0.0
      container_name: cart
      build: ./cart
      environment:
@@ -29,7 +29,7 @@ services:
      depends_on:
       - redis
    user:
-    image: gireesh137/user:1.0.0
+    image: gireesh137/user:2.0.0
     container_name: user
     build: ./user
     environment:
@@ -39,7 +39,7 @@ services:
       - redis
       - mongodb
    mysql:
-     image: gireesh137/mysql:1.0.0
+     image: gireesh137/mysql:2.0.0
      container_name: mysql
      build: ./mysql
      environment:
@@ -48,7 +48,7 @@ services:
        - mysql-data:/var/lib/mysql
    
    shipping:
-      image: gireesh137/shipping:1.0.0
+      image: gireesh137/shipping:2.0.0
       container_name: shipping
       build: ./shipping
       environment:
@@ -69,7 +69,7 @@ services:
        - rabbitmq-data:/var/lib/rabbitmq
 
    payment:
-      image: gireesh137/payment:1.0.0
+      image: gireesh137/payment:2.0.0
       container_name: payment
       build: ./payment
       environment:
@@ -84,7 +84,7 @@ services:
        - rabbitmq
          
    frontend:
-    image: gireesh137/frontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
+    image: gireesh137/frontend:2.0.0 # docker build -t joindevops/frontend:1.0.0 .
     container_name: frontend
     build: ./frontend
     ports: # -p 80:80
